@@ -1,0 +1,72 @@
+<section class="mt-5">
+  <table class="table table-md mt-2 w-full">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Ícono</th>
+        <th>Bandera</th>
+        <th>Nombre</th>
+        <th>Capital</th>
+        <th>Población</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (country of paginatedCountries(); track country.cca2; let index = $index) {
+      <tr>
+        <td>{{ index + 1 }}</td>
+        <td>{{ country.flag }}</td>
+        <td><img [src]="country.flagSvg" [alt]="country.name" class="w-10"/></td>
+        <td>{{ country.name }}</td>
+        <td>{{ country.capital }}</td>
+        <td>
+          <span class="badge badge-secondary">
+            {{ country.population | number }}
+          </span>
+        </td>
+        <td>
+          <a class="link-primary cursor-pointer" [routerLink]="['/country/by', country.cca2]">
+            Más información
+          </a>
+        </td>
+      </tr>
+      }
+       @if (errorMessage()) {
+      <tr>
+        <td colspan="8" class="text-center">
+          {{ errorMessage() }}
+        </td>
+      </tr>
+      }
+
+      <!--  -->
+      @if(countries().length === 0 && !isLoading()) {
+      <tr>
+        <td colspan="8" class="text-center">No se encontraron resultados</td>
+      </tr>
+      }
+
+      <!--  -->
+      @if (isLoading()) {
+      <tr>
+        <td colspan="8" class="text-center">Buscando países</td>
+      </tr>
+
+      }
+    </tbody>
+  </table>
+  <div class="w-full flex justify-center items-center gap-3 my-4 ">
+    <button class="btn btn-primary" (click)="prevPage()" [disabled]="currentPage() === 1">
+      Anterior
+    </button>
+
+    <span>
+      Página {{ currentPage() }} de {{ totalPages() }}
+    </span>
+
+    <button class="btn btn-primary" (click)="nextPage()" [disabled]="currentPage() === totalPages()">
+      Siguiente
+    </button>
+  </div>
+
+</section>

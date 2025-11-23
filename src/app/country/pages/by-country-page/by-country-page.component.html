@@ -1,0 +1,14 @@
+<!-- country-search-input -->
+<app-search-input 
+  placeholder="Buscar por país" 
+  (value)="query.set($event)" 
+  [debounceTime]="300" 
+  [initialValue]="query()"/>
+
+<!-- country-list -->
+<app-country-list
+  [countries]="countryResource.value() ?? []"
+  [errorMessage]="countryResource.error()"
+  [isEmpty]="countryResource.value()?.length === 0"
+  [isLoading]="countryResource.isLoading()"
+/>
